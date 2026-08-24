@@ -1,0 +1,353 @@
+import { StyleSheet, Font } from "@react-pdf/renderer";
+
+// Fuentes estándar de PDF (Helvetica) para máxima compatibilidad y peso
+// mínimo del archivo, sin depender de descargar fuentes externas.
+Font.registerHyphenationCallback((word) => [word]);
+
+export const colors = {
+  text: "#1f2430",
+  muted: "#5b6472",
+  border: "#d7dce3",
+  headerBg: "#f2f4f7",
+  primary: "#12386b",
+};
+
+export const pdfStyles = StyleSheet.create({
+  page: {
+    padding: 36,
+    fontSize: 9.5,
+    fontFamily: "Helvetica",
+    color: colors.text,
+  },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: 14,
+    paddingBottom: 10,
+    borderBottomWidth: 1.5,
+    borderBottomColor: colors.primary,
+  },
+  logo: {
+    width: 56,
+    height: 56,
+    objectFit: "contain",
+    marginRight: 10,
+  },
+  brandLogo: {
+    width: 190,
+    height: 34,
+    objectFit: "contain",
+    marginRight: 12,
+  },
+  companyMetaBlock: {
+    paddingTop: 3,
+    maxWidth: 245,
+  },
+  companyBlock: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+  },
+  companyName: {
+    fontSize: 13,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+    marginBottom: 2,
+  },
+  companyMeta: {
+    fontSize: 8.5,
+    color: colors.muted,
+    lineHeight: 1.4,
+  },
+  docTitleBlock: {
+    alignItems: "flex-end",
+  },
+  docTitle: {
+    fontSize: 14,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+  },
+  docSubtitle: {
+    fontSize: 9,
+    color: colors.muted,
+    marginTop: 2,
+  },
+  sectionTitle: {
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+    textTransform: "uppercase",
+    marginBottom: 6,
+    marginTop: 4,
+  },
+  infoGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 3,
+    padding: 10,
+  },
+  infoCell: {
+    width: "50%",
+    marginBottom: 6,
+  },
+  infoLabel: {
+    fontSize: 7.5,
+    color: colors.muted,
+    textTransform: "uppercase",
+    marginBottom: 1,
+  },
+  infoValue: {
+    fontSize: 9.5,
+  },
+  table: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 3,
+    marginBottom: 14,
+  },
+  tableHeaderRow: {
+    flexDirection: "row",
+    backgroundColor: colors.headerBg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  tableRow: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  tableRowLast: {
+    flexDirection: "row",
+  },
+  th: {
+    padding: 6,
+    fontSize: 8,
+    fontFamily: "Helvetica-Bold",
+    textTransform: "uppercase",
+    color: colors.muted,
+  },
+  td: {
+    padding: 6,
+    fontSize: 9.5,
+  },
+  colType: { width: "22%" },
+  colDescription: { width: "58%" },
+  colQuantity: { width: "20%", textAlign: "right" },
+  observationsBox: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 3,
+    padding: 10,
+    minHeight: 40,
+    marginBottom: 24,
+  },
+  signatureRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 30,
+  },
+  signatureBlock: {
+    width: "30%",
+    borderTopWidth: 1,
+    borderTopColor: colors.text,
+    paddingTop: 4,
+    textAlign: "center",
+    fontSize: 8.5,
+    color: colors.muted,
+  },
+  approvalRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 4,
+    marginBottom: 10,
+  },
+  approvalPanel: {
+    width: "48.5%",
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 3,
+    padding: 9,
+  },
+  approvalTitle: {
+    fontSize: 8.5,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+    textAlign: "center",
+    marginBottom: 16,
+  },
+  approvalSignatureLine: {
+    borderTopWidth: 1,
+    borderTopColor: colors.text,
+    paddingTop: 3,
+    marginBottom: 12,
+  },
+  approvalLineLabel: {
+    fontSize: 7.5,
+    color: colors.muted,
+    textAlign: "center",
+  },
+  stampBox: {
+    minHeight: 48,
+    borderWidth: 0.8,
+    borderStyle: "dashed",
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 2,
+  },
+  stampBoxLarge: {
+    minHeight: 62,
+    borderWidth: 0.8,
+    borderStyle: "dashed",
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 4,
+  },
+  centerDateTimeRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
+  centerDateTimeField: {
+    width: "47%",
+    borderTopWidth: 1,
+    borderTopColor: colors.text,
+    paddingTop: 3,
+  },
+  stampLabel: {
+    fontSize: 7.5,
+    color: colors.muted,
+  },
+  deliveryDatesRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10,
+  },
+  deliveryDateBlock: {
+    width: "46%",
+    borderTopWidth: 1,
+    borderTopColor: colors.text,
+    paddingTop: 4,
+    textAlign: "center",
+    fontSize: 7.5,
+    color: colors.muted,
+  },
+  footer: {
+    position: "absolute",
+    bottom: 24,
+    left: 36,
+    right: 36,
+    fontSize: 7.5,
+    color: colors.muted,
+    textAlign: "center",
+    borderTopWidth: 0.5,
+    borderTopColor: colors.border,
+    paddingTop: 6,
+  },
+  pageNumber: {
+    position: "absolute",
+    bottom: 24,
+    right: 36,
+    fontSize: 7.5,
+    color: colors.muted,
+  },
+
+  // --- Reporte tabular (Relación General, etc.) ---
+  reportHeader: {
+    marginBottom: 10,
+    paddingBottom: 8,
+    borderBottomWidth: 1.5,
+    borderBottomColor: colors.primary,
+  },
+  reportCompanyName: {
+    fontSize: 12,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+  },
+  reportBrandRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 5,
+  },
+  reportLogo: {
+    width: 155,
+    height: 27,
+    objectFit: "contain",
+    marginRight: 12,
+  },
+  reportCompanyMetaBlock: {
+    flex: 1,
+    paddingTop: 1,
+  },
+  reportTitle: {
+    fontSize: 13,
+    fontFamily: "Helvetica-Bold",
+    marginTop: 6,
+  },
+  reportMeta: {
+    fontSize: 8.5,
+    color: colors.muted,
+    marginTop: 2,
+  },
+  reportTable: {
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  reportTableHeaderRow: {
+    flexDirection: "row",
+    backgroundColor: colors.headerBg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  reportTableRow: {
+    flexDirection: "row",
+    borderBottomWidth: 0.5,
+    borderBottomColor: colors.border,
+  },
+  reportTh: {
+    padding: 5,
+    fontSize: 7.5,
+    fontFamily: "Helvetica-Bold",
+    textTransform: "uppercase",
+    color: colors.muted,
+  },
+  reportTd: {
+    padding: 5,
+    fontSize: 8.5,
+  },
+  reportTotalsRow: {
+    flexDirection: "row",
+    backgroundColor: colors.headerBg,
+    borderTopWidth: 1,
+    borderTopColor: colors.primary,
+  },
+  totalsSummaryRow: {
+    flexDirection: "row",
+    marginTop: 14,
+    marginBottom: 10,
+    gap: 10,
+  },
+  totalsSummaryBox: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 3,
+    padding: 8,
+    alignItems: "center",
+  },
+  totalsSummaryValue: {
+    fontSize: 15,
+    fontFamily: "Helvetica-Bold",
+    color: colors.primary,
+  },
+  totalsSummaryLabel: {
+    fontSize: 7.5,
+    color: colors.muted,
+    marginTop: 2,
+    textTransform: "uppercase",
+  },
+});
