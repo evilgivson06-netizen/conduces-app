@@ -188,16 +188,14 @@ export function DeliveryNoteDetailView({
             </div>
           )}
 
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">Firmas y sellos</h2>
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">Firmas</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-md border border-border p-4">
               <p className="mb-8 text-center text-xs font-semibold uppercase tracking-wide text-primary">Suplidor</p>
               <div className="mb-6 border-t border-foreground pt-2 text-center text-xs text-muted-foreground">
                 Firma
               </div>
-              <div className="flex min-h-28 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
-                Sello del suplidor
-              </div>
+              <div className="min-h-28 rounded-md border border-dashed border-border" />
             </div>
 
             <div className="rounded-md border border-border p-4">
@@ -209,9 +207,7 @@ export function DeliveryNoteDetailView({
                 <div className="border-t border-foreground pt-2 text-center text-xs text-muted-foreground">Fecha</div>
                 <div className="border-t border-foreground pt-2 text-center text-xs text-muted-foreground">Hora</div>
               </div>
-              <div className="flex min-h-28 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
-                Sello del centro
-              </div>
+              <div className="min-h-28 rounded-md border border-dashed border-border" />
             </div>
           </div>
         </CardContent>

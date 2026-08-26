@@ -103,16 +103,14 @@ export function ConduceIndividualPdf({ note, company }: { note: ConduceIndividua
           <Text>{note.observations || "-"}</Text>
         </View>
 
-        <Text style={pdfStyles.sectionTitle}>Firmas y sellos</Text>
+        <Text style={pdfStyles.sectionTitle}>Firmas</Text>
         <View style={pdfStyles.approvalRow}>
           <View style={pdfStyles.approvalPanel}>
             <Text style={pdfStyles.approvalTitle}>SUPLIDOR</Text>
             <View style={pdfStyles.approvalSignatureLine}>
               <Text style={pdfStyles.approvalLineLabel}>Firma</Text>
             </View>
-            <View style={pdfStyles.stampBoxLarge}>
-              <Text style={pdfStyles.stampLabel}>SELLO DEL SUPLIDOR</Text>
-            </View>
+            <View style={pdfStyles.stampBoxLarge} />
           </View>
 
           <View style={pdfStyles.approvalPanel}>
@@ -128,9 +126,7 @@ export function ConduceIndividualPdf({ note, company }: { note: ConduceIndividua
                 <Text style={pdfStyles.approvalLineLabel}>Hora</Text>
               </View>
             </View>
-            <View style={pdfStyles.stampBoxLarge}>
-              <Text style={pdfStyles.stampLabel}>SELLO DEL CENTRO</Text>
-            </View>
+            <View style={pdfStyles.stampBoxLarge} />
           </View>
         </View>
 
