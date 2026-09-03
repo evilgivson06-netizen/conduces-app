@@ -98,11 +98,38 @@
   }
 }
 
+/* Impresión limpia: sin navegación de la app ni márgenes reservados para
+   encabezados/pies automáticos del navegador (fecha, título, URL y páginas). */
+@page {
+  margin: 0;
+}
+
 @media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
   .no-print {
     display: none !important;
   }
-  body {
-    background: white;
+
+  .app-shell {
+    min-height: 0 !important;
+    background: white !important;
+  }
+
+  .app-shell-main {
+    padding-left: 0 !important;
+  }
+
+  /* Reponemos el margen visual dentro del documento, no en @page, para
+     que Chrome/Edge no tengan zona donde dibujar sus headers/footers. */
+  .app-shell-content {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 12mm 10mm !important;
   }
 }
