@@ -125,9 +125,15 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
                   </TableBody>
                 </Table>
               )}
-              <div className="hidden justify-between gap-4 border-t border-border p-4 font-semibold print:flex print:break-inside-avoid">
-                <span>Total de raciones</span>
-                <span className="tabular-nums">{formatNumber(totals.totalRations)}</span>
+              <div className="hidden space-y-2 border-t border-border p-4 font-semibold print:block print:break-inside-avoid">
+                <div className="flex justify-between gap-4">
+                  <span>Cantidad de conduces</span>
+                  <span className="tabular-nums">{formatNumber(totals.totalDeliveries)}</span>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <span>Cantidad de raciones</span>
+                  <span className="tabular-nums">{formatNumber(totals.totalRations)}</span>
+                </div>
               </div>
             </CardContent>
           </Card>
