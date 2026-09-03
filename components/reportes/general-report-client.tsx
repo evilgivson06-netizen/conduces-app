@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
 import { Loader2, Printer, Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,14 +11,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { StatCard } from "@/components/shared/stat-card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { DateRangePresets } from "@/components/shared/date-range-presets";
-import { DownloadPdfButton } from "@/components/pdf/download-pdf-button";
 import { DownloadExcelButton } from "@/components/shared/download-excel-button";
-import { RelacionGeneralPdf } from "@/components/pdf/relacion-general-pdf";
 import { getGeneralReportAction } from "@/actions/reports.actions";
 import { buildDeliveryNotesWorkbook, downloadWorkbook } from "@/lib/export-excel";
 import { formatDateDisplay, formatNumber } from "@/lib/utils";
 import { FileText, Package, School as SchoolIcon } from "lucide-react";
 import type { CompanySettings, DeliveryNoteWithSchool, GeneralReportTotals } from "@/types";
+
+const DownloadRelacionGeneralPdfButton = dynamic(
+  () => import("@/components/pdf/relacion-general-pdf").then((module) => module.DownloadRelacionGeneralPdfButton),
+  { ssr: false },
+);
 
 export function GeneralReportClient({
   initialDateFrom,
@@ -58,9 +62,8 @@ export function GeneralReportClient({
     downloadWorkbook(workbook, `Relacion_General_${dateFrom}_a_${dateTo}.xlsx`);
   }
 
-  const pdfRows = rows.map((r, i) => ({
+  const pdfRows = rows.map((r) => ({
     date: r.date,
-    index: i + 1,
     deliveryNumber: r.delivery_number,
     code: r.school_code_snapshot,
     schoolName: r.school_name_snapshot,
@@ -111,24 +114,20 @@ export function GeneralReportClient({
                 <Printer className="h-4 w-4" /> Imprimir
               </Button>
               <DownloadExcelButton onClick={handleExportExcel} />
-              <DownloadPdfButton
+              <DownloadRelacionGeneralPdfButton
                 fileName={`Relacion_General_${dateFrom}_a_${dateTo}.pdf`}
-                document={
-                  <RelacionGeneralPdf
-                    company={{
-                      companyName: company.company_name,
-                      rnc: company.rnc,
-                      phone: company.phone,
-                      email: company.email,
-                      address: company.address,
-                      logoUrl: company.logo_url,
-                    }}
-                    dateFrom={dateFrom}
-                    dateTo={dateTo}
-                    rows={pdfRows}
-                    totals={totals}
-                  />
-                }
+                company={{
+                  companyName: company.company_name,
+                  rnc: company.rnc,
+                  phone: company.phone,
+                  email: company.email,
+                  address: company.address,
+                  logoUrl: company.logo_url,
+                }}
+                dateFrom={dateFrom}
+                dateTo={dateTo}
+                rows={pdfRows}
+                totals={totals}
               />
             </div>
           </div>
@@ -142,7 +141,7 @@ export function GeneralReportClient({
               <TableHeader>
                 <TableRow>
                   <TableHead>Fecha</TableHead>
-                  <TableHead>No.</TableHead>
+                  <TableHead className="no-print">No.</TableHead>
                   <TableHead>Conduce</TableHead>
                   <TableHead>Código</TableHead>
                   <TableHead>Centro</TableHead>
@@ -153,7 +152,7 @@ export function GeneralReportClient({
                 {rows.map((row, i) => (
                   <TableRow key={row.id}>
                     <TableCell>{formatDateDisplay(row.date)}</TableCell>
-                    <TableCell>{String(i + 1).padStart(2, "0")}</TableCell>
+                    <TableCell className="no-print">{String(i + 1).padStart(2, "0")}</TableCell>
                     <TableCell className="font-mono">{row.delivery_number}</TableCell>
                     <TableCell className="font-mono">{row.school_code_snapshot}</TableCell>
                     <TableCell className="max-w-64 truncate">{row.school_name_snapshot}</TableCell>
@@ -165,6 +164,11 @@ export function GeneralReportClient({
           )}
         </CardContent>
       </Card>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 print:grid-cols-2 print:break-inside-avoid">
+        <StatCard label="Cantidad de conduces" value={formatNumber(totals.totalDeliveries)} icon={FileText} />
+        <StatCard label="Cantidad total de raciones" value={formatNumber(totals.totalRations)} icon={Package} accent="success" />
+      </div>
     </div>
   );
 }
