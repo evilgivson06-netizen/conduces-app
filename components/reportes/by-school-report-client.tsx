@@ -23,6 +23,7 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
   const [rows, setRows] = useState<DeliveryNoteWithSchool[]>([]);
   const [totals, setTotals] = useState({ totalDeliveries: 0, totalRations: 0 });
   const [searched, setSearched] = useState(false);
+  const [reportFilters, setReportFilters] = useState<{ school: SchoolSearchResult; dateFrom: string; dateTo: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function runSearch() {
@@ -31,6 +32,7 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
       const result = await getReportBySchoolAction({ schoolId: school.id, dateFrom, dateTo });
       setRows(result.rows);
       setTotals({ totalDeliveries: result.totalDeliveries, totalRations: result.totalRations });
+      setReportFilters({ school, dateFrom, dateTo });
       setSearched(true);
     });
   }
@@ -81,10 +83,10 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
               <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-semibold">
-                    {school?.code} — {school?.name}
+                    <span className="hidden print:inline">Código: </span>{reportFilters?.school.code} — <span className="hidden print:inline">Centro: </span>{reportFilters?.school.name}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Desde {formatDateDisplay(dateFrom)} hasta {formatDateDisplay(dateTo)}
+                    Desde {formatDateDisplay(reportFilters?.dateFrom ?? dateFrom)} hasta {formatDateDisplay(reportFilters?.dateTo ?? dateTo)}
                   </p>
                 </div>
                 <div className="no-print flex gap-2">
@@ -105,6 +107,8 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
                     <TableRow>
                       <TableHead>Fecha</TableHead>
                       <TableHead>Conduce</TableHead>
+                      <TableHead className="hidden print:table-cell">Código</TableHead>
+                      <TableHead className="hidden print:table-cell">Centro</TableHead>
                       <TableHead className="text-right">Raciones</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -113,12 +117,18 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
                       <TableRow key={row.id}>
                         <TableCell>{formatDateDisplay(row.date)}</TableCell>
                         <TableCell className="font-mono">{row.delivery_number}</TableCell>
+                        <TableCell className="hidden font-mono print:table-cell">{row.school_code_snapshot}</TableCell>
+                        <TableCell className="hidden print:table-cell">{row.school_name_snapshot}</TableCell>
                         <TableCell className="text-right tabular-nums">{formatNumber(row.ration_quantity)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
               )}
+              <div className="hidden justify-between gap-4 border-t border-border p-4 font-semibold print:flex print:break-inside-avoid">
+                <span>Total de raciones</span>
+                <span className="tabular-nums">{formatNumber(totals.totalRations)}</span>
+              </div>
             </CardContent>
           </Card>
         </>
