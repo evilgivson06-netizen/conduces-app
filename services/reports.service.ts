@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database.types";
 import type { DashboardStats, DeliveryNoteWithSchool, GeneralReportTotals } from "@/types";
 import { BUSINESS_TIMEZONE } from "@/lib/constants";
-import { firstDayOfCurrentMonthInTimezone, todayIsoInTimezone } from "@/lib/utils";
+import { compareByDateThenDeliveryNumber, firstDayOfCurrentMonthInTimezone, todayIsoInTimezone } from "@/lib/utils";
 
 type Client = SupabaseClient<Database>;
 
@@ -70,7 +70,7 @@ export async function getGeneralReport(supabase: Client, params: GeneralReportPa
     return { rows: [], totals: { totalDeliveries: 0, uniqueSchools: 0, totalRations: 0 } };
   }
 
-  const rows = (data as unknown as DeliveryNoteWithSchool[]) ?? [];
+  const rows = ((data as unknown as DeliveryNoteWithSchool[]) ?? []).sort(compareByDateThenDeliveryNumber);
   const uniqueSchools = new Set(rows.map((row) => row.school_id)).size;
   const totalRations = rows.reduce((sum, row) => sum + row.ration_quantity, 0);
 
