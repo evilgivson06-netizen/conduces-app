@@ -74,8 +74,8 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
       ) : (
         <>
           <div className="no-print grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <StatCard label="Entregas" value={formatNumber(totals.totalDeliveries)} icon={FileText} />
-            <StatCard label="Raciones entregadas" value={formatNumber(totals.totalRations)} icon={Package} accent="success" />
+            <StatCard label="Conduces" value={formatNumber(totals.totalDeliveries)} icon={FileText} />
+            <StatCard label="Raciones" value={formatNumber(totals.totalRations)} icon={Package} accent="success" />
           </div>
 
           <Card>
@@ -125,18 +125,12 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
                   </TableBody>
                 </Table>
               )}
-              <div className="hidden space-y-2 border-t border-border p-4 font-semibold print:block print:break-inside-avoid">
-                <div className="flex justify-between gap-4">
-                  <span>Cantidad de conduces</span>
-                  <span className="tabular-nums">{formatNumber(totals.totalDeliveries)}</span>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <span>Cantidad de raciones</span>
-                  <span className="tabular-nums">{formatNumber(totals.totalRations)}</span>
-                </div>
-              </div>
             </CardContent>
           </Card>
+          <div className="hidden grid-cols-2 gap-4 print:grid print:break-inside-avoid print:[print-color-adjust:exact]">
+            <StatCard label="Conduces" value={formatNumber(totals.totalDeliveries)} icon={FileText} />
+            <StatCard label="Raciones" value={formatNumber(totals.totalRations)} icon={Package} accent="success" />
+          </div>
         </>
       )}
     </div>
