@@ -125,13 +125,13 @@ export function MonthlyReportClient({ initialYear, initialMonth }: { initialYear
                     <TableHead>Centro</TableHead>
                     <TableHead>Código</TableHead>
                     <TableHead className="text-right">Entregas</TableHead>
-                    <TableHead className="text-right">Raciones</TableHead>
+                    <TableHead className="text-right">Raciones con postre</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {report.bySchool.map((row) => (
                     <TableRow key={row.schoolId}>
-                      <TableCell className="max-w-64 truncate">{row.name}</TableCell>
+                      <TableCell className="max-w-64 truncate print:max-w-none print:whitespace-normal print:overflow-visible">{row.name}</TableCell>
                       <TableCell className="font-mono">{row.code}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatNumber(row.deliveries)}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatNumber(row.rations)}</TableCell>

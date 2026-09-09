@@ -310,7 +310,7 @@ export function CierreMensualClient({
                     <TableHead>No. Conduce</TableHead>
                     <TableHead>Código</TableHead>
                     <TableHead>Centro Escolar</TableHead>
-                    <TableHead className="text-right">Raciones</TableHead>
+                    <TableHead className="text-right">Raciones con postre</TableHead>
                     <TableHead>Estado</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -320,7 +320,7 @@ export function CierreMensualClient({
                       <TableCell>{formatDateDisplay(row.date)}</TableCell>
                       <TableCell className="font-mono">{row.delivery_number}</TableCell>
                       <TableCell className="font-mono">{row.school_code_snapshot}</TableCell>
-                      <TableCell className="max-w-64 truncate">{row.school_name_snapshot}</TableCell>
+                      <TableCell className="max-w-64 truncate print:max-w-none print:whitespace-normal print:overflow-visible">{row.school_name_snapshot}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatNumber(row.ration_quantity)}</TableCell>
                       <TableCell>
                         {row.status === "active" ? (
@@ -347,14 +347,14 @@ export function CierreMensualClient({
                     <TableHead>Código</TableHead>
                     <TableHead>Centro Escolar</TableHead>
                     <TableHead className="text-right">Conduces</TableHead>
-                    <TableHead className="text-right">Total Raciones</TableHead>
+                    <TableHead className="text-right">Total raciones con postre</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {bySchool.map((row) => (
                     <TableRow key={row.schoolId}>
                       <TableCell className="font-mono">{row.code}</TableCell>
-                      <TableCell className="max-w-64 truncate">{row.name}</TableCell>
+                      <TableCell className="max-w-64 truncate print:max-w-none print:whitespace-normal print:overflow-visible">{row.name}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatNumber(row.deliveries)}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatNumber(row.rations)}</TableCell>
                     </TableRow>
@@ -375,7 +375,7 @@ export function CierreMensualClient({
                     <TableHead>Fecha</TableHead>
                     <TableHead className="text-right">Conduces</TableHead>
                     <TableHead className="text-right">Centros</TableHead>
-                    <TableHead className="text-right">Raciones</TableHead>
+                    <TableHead className="text-right">Raciones con postre</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

@@ -37,8 +37,9 @@ export function ConduceIndividualPdf({ note, company }: { note: ConduceIndividua
           <View style={pdfStyles.companyBlock}>
             {/* Logo oficial de DAMLAU integrado en el proyecto para que siempre salga al imprimir/PDF. */}
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
-            <Image src={DAMLAU_LOGO_DATA_URI} style={pdfStyles.brandLogo} />
+            <Image src={company.logoUrl || DAMLAU_LOGO_DATA_URI} style={pdfStyles.brandLogo} />
             <View style={pdfStyles.companyMetaBlock}>
+              <Text style={pdfStyles.companyName}>{company.companyName}</Text>
               <Text style={pdfStyles.companyMeta}>
                 {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
               </Text>

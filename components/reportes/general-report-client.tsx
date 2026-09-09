@@ -145,7 +145,7 @@ export function GeneralReportClient({
                   <TableHead>Conduce</TableHead>
                   <TableHead>Código</TableHead>
                   <TableHead>Centro</TableHead>
-                  <TableHead className="text-right">Cantidad Raciones con Postre</TableHead>
+                  <TableHead className="text-right">Raciones con postre</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -155,7 +155,7 @@ export function GeneralReportClient({
                     <TableCell className="no-print">{String(i + 1).padStart(2, "0")}</TableCell>
                     <TableCell className="font-mono">{row.delivery_number}</TableCell>
                     <TableCell className="font-mono">{row.school_code_snapshot}</TableCell>
-                    <TableCell className="max-w-64 truncate">{row.school_name_snapshot}</TableCell>
+                    <TableCell className="max-w-64 truncate print:max-w-none print:whitespace-normal print:overflow-visible">{row.school_name_snapshot}</TableCell>
                     <TableCell className="text-right tabular-nums">{formatNumber(row.ration_quantity)}</TableCell>
                   </TableRow>
                 ))}

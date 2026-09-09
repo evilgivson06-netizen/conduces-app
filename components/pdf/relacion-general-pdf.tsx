@@ -37,8 +37,9 @@ export function RelacionGeneralPdf({ company, dateFrom, dateTo, rows, totals, ti
         <View style={pdfStyles.reportHeader} fixed>
           <View style={pdfStyles.reportBrandRow}>
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
-            <Image src={DAMLAU_LOGO_DATA_URI} style={pdfStyles.reportLogo} />
+            <Image src={company.logoUrl || DAMLAU_LOGO_DATA_URI} style={pdfStyles.reportLogo} />
             <View style={pdfStyles.reportCompanyMetaBlock}>
+              <Text style={pdfStyles.reportCompanyName}>{company.companyName}</Text>
               <Text style={pdfStyles.reportMeta}>
                 {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
               </Text>
@@ -58,7 +59,7 @@ export function RelacionGeneralPdf({ company, dateFrom, dateTo, rows, totals, ti
             <Text style={[pdfStyles.reportTh, COLS.conduce]}>Conduce</Text>
             <Text style={[pdfStyles.reportTh, COLS.codigo]}>Código</Text>
             <Text style={[pdfStyles.reportTh, COLS.centro]}>Centro</Text>
-            <Text style={[pdfStyles.reportTh, COLS.cantidad]}>Cant. raciones</Text>
+            <Text style={[pdfStyles.reportTh, COLS.cantidad]}>Raciones con postre</Text>
           </View>
 
           {rows.map((row, i) => (

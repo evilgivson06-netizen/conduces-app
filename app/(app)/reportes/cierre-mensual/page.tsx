@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/services/profiles.service";
 import { getCompanySettings } from "@/services/company-settings.service";
 import { PageHeader } from "@/components/shared/page-header";
+import { PrintCompanyHeader } from "@/components/shared/print-company-header";
 import { CierreMensualClient } from "@/components/reportes/cierre-mensual/cierre-mensual-client";
 import { PrintTrigger } from "@/components/conduces/print-trigger";
 import { BUSINESS_TIMEZONE } from "@/lib/constants";
@@ -28,6 +29,7 @@ export default async function CierreMensualPage({ searchParams }: PageProps) {
   return (
     <div>
       <PrintTrigger />
+      <PrintCompanyHeader company={company} />
       <PageHeader title="Cierre Mensual" description="Revisión y cierre contable del período seleccionado" />
       <CierreMensualClient
         initialYear={year}

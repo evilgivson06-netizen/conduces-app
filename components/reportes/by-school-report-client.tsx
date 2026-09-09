@@ -109,7 +109,7 @@ export function BySchoolReportClient({ initialDateFrom, initialDateTo }: { initi
                       <TableHead>Conduce</TableHead>
                       <TableHead className="hidden print:table-cell">Código</TableHead>
                       <TableHead className="hidden print:table-cell">Centro</TableHead>
-                      <TableHead className="text-right">Raciones</TableHead>
+                      <TableHead className="text-right">Raciones con postre</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

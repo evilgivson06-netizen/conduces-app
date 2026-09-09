@@ -58,8 +58,9 @@ function DocHeader({ company, year, month, summary }: { company: CompanyPdfData;
     <View style={pdfStyles.reportHeader} fixed>
       <View style={pdfStyles.reportBrandRow}>
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
-        <Image src={DAMLAU_LOGO_DATA_URI} style={pdfStyles.reportLogo} />
+        <Image src={company.logoUrl || DAMLAU_LOGO_DATA_URI} style={pdfStyles.reportLogo} />
         <View style={pdfStyles.reportCompanyMetaBlock}>
+          <Text style={pdfStyles.reportCompanyName}>{company.companyName}</Text>
           <Text style={pdfStyles.reportMeta}>
             {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
           </Text>
@@ -111,7 +112,7 @@ export function ReporteMensualPdf({ company, year, month, summary, detailRows, b
             <Text style={[pdfStyles.reportTh, DETAIL_COLS.conduce]}>Conduce</Text>
             <Text style={[pdfStyles.reportTh, DETAIL_COLS.codigo]}>Código</Text>
             <Text style={[pdfStyles.reportTh, DETAIL_COLS.centro]}>Centro</Text>
-            <Text style={[pdfStyles.reportTh, DETAIL_COLS.cantidad]}>Raciones</Text>
+            <Text style={[pdfStyles.reportTh, DETAIL_COLS.cantidad]}>Raciones con postre</Text>
             <Text style={[pdfStyles.reportTh, DETAIL_COLS.estado]}>Estado</Text>
           </View>
 
@@ -154,7 +155,7 @@ export function ReporteMensualPdf({ company, year, month, summary, detailRows, b
             <Text style={[pdfStyles.reportTh, SCHOOL_COLS.codigo]}>Código</Text>
             <Text style={[pdfStyles.reportTh, SCHOOL_COLS.centro]}>Centro Escolar</Text>
             <Text style={[pdfStyles.reportTh, SCHOOL_COLS.conduces]}>Conduces</Text>
-            <Text style={[pdfStyles.reportTh, SCHOOL_COLS.raciones]}>Raciones</Text>
+            <Text style={[pdfStyles.reportTh, SCHOOL_COLS.raciones]}>Raciones con postre</Text>
           </View>
 
           {bySchool.length === 0 && (
@@ -186,7 +187,7 @@ export function ReporteMensualPdf({ company, year, month, summary, detailRows, b
             <Text style={[pdfStyles.reportTh, DAY_COLS.fecha]}>Fecha</Text>
             <Text style={[pdfStyles.reportTh, DAY_COLS.conduces]}>Conduces</Text>
             <Text style={[pdfStyles.reportTh, DAY_COLS.centros]}>Centros</Text>
-            <Text style={[pdfStyles.reportTh, DAY_COLS.raciones]}>Raciones</Text>
+            <Text style={[pdfStyles.reportTh, DAY_COLS.raciones]}>Raciones con postre</Text>
           </View>
 
           {byDay.length === 0 && (

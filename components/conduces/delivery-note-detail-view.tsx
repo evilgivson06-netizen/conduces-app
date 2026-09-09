@@ -3,7 +3,6 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { toast } from "sonner";
 import { Pencil, Printer, Ban, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -125,8 +124,14 @@ export function DeliveryNoteDetailView({
         <CardContent className="p-8">
           <div className="mb-6 flex items-start justify-between border-b border-border pb-4">
             <div className="flex items-start gap-4">
-              <Image src={DAMLAU_LOGO_PUBLIC_PATH} alt="DAMLAU SRL." width={507} height={80} className="h-14 w-auto max-w-72 object-contain" priority />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={company.logo_url || DAMLAU_LOGO_PUBLIC_PATH}
+                alt={`Logo de ${company.company_name}`}
+                className="h-14 w-auto max-w-72 object-contain"
+              />
               <div className="pt-1">
+                <p className="text-lg font-bold text-primary">{company.company_name}</p>
                 <p className="text-sm text-muted-foreground">
                   {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
                 </p>
