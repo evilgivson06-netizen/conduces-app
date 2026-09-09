@@ -333,11 +333,20 @@ export const pdfStyles = StyleSheet.create({
   },
   totalsSummaryBox: {
     flex: 1,
+    flexDirection: "row",
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 3,
     padding: 8,
     alignItems: "center",
+  },
+  totalsSummaryIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 5,
+    marginRight: 10,
+    alignItems: "center",
+    justifyContent: "center",
   },
   totalsSummaryValue: {
     fontSize: 15,

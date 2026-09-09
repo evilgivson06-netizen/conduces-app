@@ -1,4 +1,4 @@
-import { Document, Image, Page, Text, View } from "@react-pdf/renderer";
+import { Document, Image, Page, Path, Svg, Text, View } from "@react-pdf/renderer";
 import { pdfStyles } from "./pdf-styles";
 import { formatDateDisplay, formatNumber } from "@/lib/utils";
 import type { CompanyPdfData } from "./conduce-individual-pdf";
@@ -74,12 +74,26 @@ export function RelacionGeneralPdf({ company, dateFrom, dateTo, rows, totals, ti
 
         <View style={pdfStyles.totalsSummaryRow} wrap={false}>
           <View style={pdfStyles.totalsSummaryBox}>
-            <Text style={pdfStyles.totalsSummaryValue}>{formatNumber(totals.totalDeliveries)}</Text>
-            <Text style={pdfStyles.totalsSummaryLabel}>Cantidad de conduces</Text>
+            <View style={[pdfStyles.totalsSummaryIcon, { backgroundColor: "#e5edf9" }]}>
+              <Svg width={16} height={16} viewBox="0 0 24 24">
+                <Path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 13h8 M8 17h8 M8 9h2" fill="none" stroke="#084bb0" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+              </Svg>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={pdfStyles.totalsSummaryValue}>{formatNumber(totals.totalDeliveries)}</Text>
+              <Text style={pdfStyles.totalsSummaryLabel}>Cantidad de conduces</Text>
+            </View>
           </View>
           <View style={pdfStyles.totalsSummaryBox}>
-            <Text style={pdfStyles.totalsSummaryValue}>{formatNumber(totals.totalRations)}</Text>
-            <Text style={pdfStyles.totalsSummaryLabel}>Cantidad total de raciones</Text>
+            <View style={[pdfStyles.totalsSummaryIcon, { backgroundColor: "#e5f3eb" }]}>
+              <Svg width={16} height={16} viewBox="0 0 24 24">
+                <Path d="m7.5 4.27 9 5.15 M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z M3.3 7 12 12l8.7-5 M12 22V12" fill="none" stroke="#16833e" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+              </Svg>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={pdfStyles.totalsSummaryValue}>{formatNumber(totals.totalRations)}</Text>
+              <Text style={pdfStyles.totalsSummaryLabel}>Cantidad total de raciones</Text>
+            </View>
           </View>
         </View>
 
