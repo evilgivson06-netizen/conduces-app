@@ -39,7 +39,6 @@ export function ConduceIndividualPdf({ note, company }: { note: ConduceIndividua
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <Image src={company.logoUrl || DAMLAU_LOGO_DATA_URI} style={pdfStyles.brandLogo} />
             <View style={pdfStyles.companyMetaBlock}>
-              <Text style={pdfStyles.companyName}>{company.companyName}</Text>
               <Text style={pdfStyles.companyMeta}>
                 {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
               </Text>

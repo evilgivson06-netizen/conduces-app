@@ -15,7 +15,6 @@ export function PrintCompanyHeader({ company }: { company: CompanySettings }) {
         className="h-14 w-auto max-w-72 shrink-0 object-contain"
       />
       <div className="min-w-0 pt-1">
-        <p className="text-lg font-bold text-primary">{company.company_name}</p>
         {contact && <p className="text-sm text-muted-foreground">{contact}</p>}
         {company.address && <p className="text-sm text-muted-foreground">{company.address}</p>}
       </div>

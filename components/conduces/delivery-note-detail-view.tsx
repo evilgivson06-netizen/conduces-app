@@ -131,7 +131,6 @@ export function DeliveryNoteDetailView({
                 className="h-14 w-auto max-w-72 object-contain"
               />
               <div className="pt-1">
-                <p className="text-lg font-bold text-primary">{company.company_name}</p>
                 <p className="text-sm text-muted-foreground">
                   {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
                 </p>

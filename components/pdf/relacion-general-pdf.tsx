@@ -39,7 +39,6 @@ export function RelacionGeneralPdf({ company, dateFrom, dateTo, rows, totals, ti
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <Image src={company.logoUrl || DAMLAU_LOGO_DATA_URI} style={pdfStyles.reportLogo} />
             <View style={pdfStyles.reportCompanyMetaBlock}>
-              <Text style={pdfStyles.reportCompanyName}>{company.companyName}</Text>
               <Text style={pdfStyles.reportMeta}>
                 {[company.rnc ? `RNC: ${company.rnc}` : null, company.phone, company.email].filter(Boolean).join("  •  ")}
               </Text>
