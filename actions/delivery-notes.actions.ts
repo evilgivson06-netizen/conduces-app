@@ -89,7 +89,7 @@ export async function createDeliveryNoteAction(formData: FormData): Promise<Acti
   if (duplicate) {
     return {
       success: false,
-      message: `⚠️ Ya existe (o existió) un conduce ${parsed.data.deliveryNumber} correspondiente al ${parsed.data.date}. Los números anulados no se reutilizan.`,
+      message: `⚠️ Ya existe un conduce ${parsed.data.deliveryNumber} correspondiente al ${parsed.data.date}. Para reutilizar el número, un administrador debe eliminar definitivamente el conduce existente.`,
       fieldErrors: { deliveryNumber: ["Número de conduce ya utilizado en esta fecha"] },
     };
   }
@@ -155,7 +155,7 @@ export async function updateDeliveryNoteAction(id: string, formData: FormData): 
   if (duplicate) {
     return {
       success: false,
-      message: `⚠️ Ya existe (o existió) un conduce ${parsed.data.deliveryNumber} correspondiente al ${parsed.data.date}. Los números anulados no se reutilizan.`,
+      message: `⚠️ Ya existe un conduce ${parsed.data.deliveryNumber} correspondiente al ${parsed.data.date}. Para reutilizar el número, un administrador debe eliminar definitivamente el conduce existente.`,
       fieldErrors: { deliveryNumber: ["Número de conduce ya utilizado en esta fecha"] },
     };
   }
@@ -188,25 +188,31 @@ export async function updateDeliveryNoteAction(id: string, formData: FormData): 
   return { success: true, message: "✅ Conduce actualizado correctamente." };
 }
 
-export async function cancelDeliveryNoteAction(id: string, reason: string): Promise<ActionResult> {
+export async function deleteDeliveryNoteAction(id: string, deliveryNumber: string, date: string, reason: string): Promise<ActionResult> {
   const supabase = await createClient();
   const profile = await getCurrentProfile(supabase);
 
-  if (!profile || !permissions.canCancelDeliveryNote(profile.role)) {
-    return { success: false, message: "Solo un administrador puede anular conduces." };
+  if (!profile || !permissions.canDeleteDeliveryNote(profile.role)) {
+    return { success: false, message: "Solo un administrador puede eliminar conduces." };
   }
 
-  const { error } = await deliveryNotesService.cancelDeliveryNote(supabase, id, reason || null, profile.id);
+  const { data, error } = await deliveryNotesService.deleteDeliveryNote(supabase, id, deliveryNumber, date, reason || null);
   if (error) {
+    if (error.code === "PGRST202") {
+      return { success: false, message: "La eliminación definitiva aún no está habilitada. Contacte al administrador del sistema." };
+    }
     return { success: false, message: translateSupabaseError(error.message) };
   }
-
-  await logAction(supabase, { userId: profile.id, action: AUDIT_ACTIONS.DELIVERY_CANCELLED, entityType: "delivery_note", entityId: id, metadata: { reason } });
+  if (data !== true) {
+    return { success: false, message: "No se pudo confirmar la eliminación. Actualice la lista antes de continuar." };
+  }
 
   revalidatePath("/conduces");
   revalidatePath(`/conduces/${id}`);
   revalidatePath("/dashboard");
-  return { success: true, message: "El conduce fue anulado." };
+  revalidatePath("/reportes", "layout");
+  revalidatePath("/configuracion");
+  return { success: true, message: "Conduce eliminado definitivamente. Puede volver a usar su número en modo Manual." };
 }
 
 /** Reactivar un conduce anulado (solo admin — Fase 2/17 V2). Bloqueado también por RLS y por el trigger de período cerrado. */

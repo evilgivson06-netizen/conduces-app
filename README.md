@@ -185,9 +185,10 @@ resetea todo.
 contable) o Historial de Cierres. Cada uno tiene botones para Imprimir, Exportar Excel y
 Descargar PDF donde aplica.
 
-**Anular un conduce:** solo el administrador puede hacerlo, desde el detalle del conduce o
-el menú de acciones en la tabla (⋯ → Eliminar / Anular). El conduce no se borra: queda
-marcado como anulado para conservar la trazabilidad contable.
+**Eliminar un conduce:** solo el administrador puede hacerlo, desde el detalle del conduce o
+el menú de acciones en la tabla (⋯ → Eliminar definitivamente). El registro desaparece de
+los listados y reportes, la auditoría conserva el evento y el número queda disponible para
+volver a usarlo seleccionando el modo Manual. Los períodos cerrados deben reabrirse primero.
 
 ## Estructura del proyecto
 

@@ -32,7 +32,7 @@ export function translateSupabaseError(rawMessage: string | null | undefined, co
   if (/duplicate key value|unique constraint|número de conduce duplicado/i.test(message)) {
     return message.includes("duplicado")
       ? `⚠️ ${message}`
-      : "⚠️ Ya existe un conduce con ese número para esa fecha (incluso si fue anulado, no se reutiliza).";
+      : "⚠️ Ya existe un conduce con ese número para esa fecha (activo o anulado). Para reutilizarlo, elimine definitivamente el conduce existente.";
   }
 
   if (/violates foreign key constraint|centro escolar inexistente/i.test(message)) {

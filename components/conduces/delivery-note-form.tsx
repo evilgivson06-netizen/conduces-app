@@ -115,7 +115,7 @@ export function DeliveryNoteForm({ mode, initialDate, existingNote }: DeliveryNo
       return;
     }
     checkDuplicateNumberAction(date, debouncedNumber, existingNote?.id).then((exists) => {
-      setDuplicateWarning(exists ? `⚠️ Ya existe (o existió) un conduce ${debouncedNumber} correspondiente al ${date}. Los números anulados no se reutilizan.` : null);
+      setDuplicateWarning(exists ? `⚠️ Ya existe un conduce ${debouncedNumber} correspondiente al ${date}. Para reutilizar el número, un administrador debe eliminar definitivamente el conduce existente.` : null);
     });
   }, [date, debouncedNumber, existingNote?.id]);
 

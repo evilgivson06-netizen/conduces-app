@@ -4,14 +4,14 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Eye, Pencil, Printer, Ban, MoreHorizontal, RotateCcw, Loader2, Lock } from "lucide-react";
+import { Eye, Pencil, Printer, Trash2, MoreHorizontal, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { SortableHeader } from "@/components/shared/sortable-header";
-import { CancelDeliveryNoteDialog } from "./cancel-delivery-note-dialog";
+import { DeleteDeliveryNoteDialog } from "./delete-delivery-note-dialog";
 import { DownloadPdfButton } from "@/components/pdf/download-pdf-button";
 import { ConduceIndividualPdf } from "@/components/pdf/conduce-individual-pdf";
 import { reactivateDeliveryNoteAction } from "@/actions/delivery-notes.actions";
@@ -33,10 +33,10 @@ export function DeliveryNotesTable({
   closedPeriods?: string[];
 }) {
   const router = useRouter();
-  const [cancelTarget, setCancelTarget] = useState<DeliveryNoteWithSchool | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeliveryNoteWithSchool | null>(null);
   const [isPending, startTransition] = useTransition();
   const canEdit = permissions.canEditDeliveryNote(role);
-  const canCancel = permissions.canCancelDeliveryNote(role);
+  const canDelete = permissions.canDeleteDeliveryNote(role);
   const canReactivate = permissions.canReactivateDeliveryNote(role);
 
   function handleReactivate(id: string) {
@@ -129,17 +129,17 @@ export function DeliveryNotesTable({
                       <div className="px-2 py-1">
                         <DownloadPdfButtonRow note={note} company={company} />
                       </div>
-                      {canCancel && note.status === "active" && !noteClosed && (
+                      {canDelete && !noteClosed && (
                         <>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             className="text-destructive focus:text-destructive"
                             onSelect={(e) => {
                               e.preventDefault();
-                              setCancelTarget(note);
+                              setDeleteTarget(note);
                             }}
                           >
-                            <Ban className="h-4 w-4" /> Eliminar / Anular
+                            <Trash2 className="h-4 w-4" /> Eliminar definitivamente
                           </DropdownMenuItem>
                         </>
                       )}
@@ -160,12 +160,14 @@ export function DeliveryNotesTable({
         </TableBody>
       </Table>
 
-      {cancelTarget && (
-        <CancelDeliveryNoteDialog
-          open={!!cancelTarget}
-          onOpenChange={(open) => !open && setCancelTarget(null)}
-          deliveryNoteId={cancelTarget.id}
-          deliveryNumber={cancelTarget.delivery_number}
+      {deleteTarget && (
+        <DeleteDeliveryNoteDialog
+          open={!!deleteTarget}
+          onOpenChange={(open) => !open && setDeleteTarget(null)}
+          deliveryNoteId={deleteTarget.id}
+          deliveryNumber={deleteTarget.delivery_number}
+          date={deleteTarget.date}
+          schoolName={deleteTarget.school_name_snapshot}
         />
       )}
     </>

@@ -386,6 +386,10 @@ export interface Database {
       [_ in never]: never;
     };
     Functions: {
+      delete_delivery_note: {
+        Args: { p_id: string; p_delivery_number: string; p_date: string; p_reason?: string | null };
+        Returns: boolean;
+      };
       next_delivery_number: {
         Args: Record<string, never>;
         Returns: string;

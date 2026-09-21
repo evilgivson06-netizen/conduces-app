@@ -19,7 +19,7 @@ export const permissions = {
   canEditDeliveryNote(role: Role | null | undefined): boolean {
     return role === "admin" || role === "digitador";
   },
-  canCancelDeliveryNote(role: Role | null | undefined): boolean {
+  canDeleteDeliveryNote(role: Role | null | undefined): boolean {
     return role === "admin";
   },
   canReactivateDeliveryNote(role: Role | null | undefined): boolean {

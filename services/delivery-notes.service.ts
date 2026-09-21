@@ -109,13 +109,9 @@ export async function getNextDeliveryNumber(supabase: Client): Promise<string | 
   return data;
 }
 
-/**
- * Aviso amistoso antes de intentar guardar (la restricción real vive en la
- * base de datos: índice único total sobre (date, delivery_number), no
- * parcial — desde la V2, un número anulado queda reservado para siempre en
- * su fecha, así que aquí NO se filtra por status: un conduce anulado con
- * ese número también cuenta como "ya existe".
- */
+/** Comprueba si el número sigue ocupado en esa fecha, incluso por un
+ * conduce anulado. La eliminación definitiva libera el número; el índice
+ * único de la base de datos sigue impidiendo duplicados concurrentes. */
 export async function deliveryNumberExists(
   supabase: Client,
   date: string,
@@ -194,24 +190,19 @@ export async function updateDeliveryNote(
     .single();
 }
 
-export async function cancelDeliveryNote(
+export async function deleteDeliveryNote(
   supabase: Client,
   id: string,
+  deliveryNumber: string,
+  date: string,
   reason: string | null,
-  userId: string | null,
 ) {
-  return supabase
-    .from("delivery_notes")
-    .update({
-      status: "cancelled",
-      cancelled_at: new Date().toISOString(),
-      cancelled_by: userId,
-      cancel_reason: reason,
-      updated_by: userId,
-    })
-    .eq("id", id)
-    .select(SELECT_WITH_SCHOOL)
-    .single();
+  return supabase.rpc("delete_delivery_note", {
+    p_id: id,
+    p_delivery_number: deliveryNumber,
+    p_date: date,
+    p_reason: reason,
+  });
 }
 
 /**

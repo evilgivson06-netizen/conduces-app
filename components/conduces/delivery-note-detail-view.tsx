@@ -4,13 +4,13 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Pencil, Printer, Ban, RotateCcw, Loader2, Lock } from "lucide-react";
+import { Pencil, Printer, Trash2, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { DownloadPdfButton } from "@/components/pdf/download-pdf-button";
 import { ConduceIndividualPdf } from "@/components/pdf/conduce-individual-pdf";
-import { CancelDeliveryNoteDialog } from "./cancel-delivery-note-dialog";
+import { DeleteDeliveryNoteDialog } from "./delete-delivery-note-dialog";
 import { PrintTrigger } from "./print-trigger";
 import { reactivateDeliveryNoteAction } from "@/actions/delivery-notes.actions";
 import { formatDateDisplay, formatDateTimeDisplay, formatNumber } from "@/lib/utils";
@@ -31,10 +31,10 @@ export function DeliveryNoteDetailView({
   isPeriodClosed?: boolean;
 }) {
   const router = useRouter();
-  const [cancelOpen, setCancelOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const canEdit = permissions.canEditDeliveryNote(role) && note.status === "active" && !isPeriodClosed;
-  const canCancel = permissions.canCancelDeliveryNote(role) && note.status === "active" && !isPeriodClosed;
+  const canDelete = permissions.canDeleteDeliveryNote(role) && !isPeriodClosed;
   const canReactivate = permissions.canReactivateDeliveryNote(role) && note.status === "cancelled" && !isPeriodClosed;
 
   function handleReactivate() {
@@ -55,7 +55,7 @@ export function DeliveryNoteDetailView({
 
       {isPeriodClosed && (
         <div className="no-print mb-4 flex items-center gap-2 rounded-md border border-border bg-muted/30 px-4 py-2 text-sm text-muted-foreground">
-          <Lock className="h-4 w-4" /> El período de este conduce está cerrado: no se puede editar, anular ni reactivar hasta que un administrador lo reabra.
+          <Lock className="h-4 w-4" /> El período de este conduce está cerrado: no se puede editar, eliminar ni reactivar hasta que un administrador lo reabra.
         </div>
       )}
 
@@ -106,9 +106,9 @@ export function DeliveryNoteDetailView({
               />
             }
           />
-          {canCancel && (
-            <Button variant="destructive" onClick={() => setCancelOpen(true)}>
-              <Ban className="h-4 w-4" /> Eliminar / Anular
+          {canDelete && (
+            <Button variant="destructive" onClick={() => setDeleteOpen(true)}>
+              <Trash2 className="h-4 w-4" /> Eliminar definitivamente
             </Button>
           )}
           {canReactivate && (
@@ -222,11 +222,14 @@ export function DeliveryNoteDetailView({
         {note.updated_at !== note.created_at && ` · Última edición: ${formatDateTimeDisplay(note.updated_at)}`}
       </p>
 
-      <CancelDeliveryNoteDialog
-        open={cancelOpen}
-        onOpenChange={setCancelOpen}
+      <DeleteDeliveryNoteDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
         deliveryNoteId={note.id}
         deliveryNumber={note.delivery_number}
+        date={note.date}
+        schoolName={note.school_name_snapshot}
+        redirectToList
       />
     </div>
   );
