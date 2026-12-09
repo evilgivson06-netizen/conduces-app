@@ -180,6 +180,21 @@ se guardan todos juntos o ninguno si algo falla, y el sistema te dice exactament
 o el botón *Filtros* para fecha, código, centro o número exactos. *Limpiar filtros* lo
 resetea todo.
 
+**Trasladar conduces entre instalaciones:** con una cuenta administradora activa,
+ve a *Conduces* y selecciona **Exportar todos a Excel**. El archivo `.xlsx` incluye
+activos y anulados de todo el historial. En la otra instalación de Conduces App,
+abre *Conduces → Importar Excel*, selecciona el archivo y confirma. Conserva la hoja
+`Conduces` y los números y códigos en formato texto.
+
+La instalación de destino debe tener registrados los mismos códigos de centro y
+aplicada la migración `0009` con su índice único. El importador conserva los registros
+ya existentes con el mismo número y fecha. Solo inserta nuevos registros en períodos
+abiertos. Procesa 25 filas por lote. Si un lote falla, corrige la causa y vuelve a
+usar el mismo archivo: los lotes ya guardados se omiten. El destino genera sus
+propios identificadores, datos del centro y auditoría. El Excel traslada los
+conduces y sus campos operativos, y el respaldo de Supabase cubre los usuarios,
+catálogos, cierres, archivos y demás datos de la instalación.
+
 **Reportes:** Sidebar → *Reportes* → elige Relación General, Por Centro, Resumen Mensual
 (vista rápida, solo consulta), Cierre Mensual (revisión completa + cierre/reapertura
 contable) o Historial de Cierres. Cada uno tiene botones para Imprimir, Exportar Excel y

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { FileSpreadsheet, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/services/profiles.service";
 import { getDeliveryNotes } from "@/services/delivery-notes.service";
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { DeliveryNotesFiltersBar } from "@/components/conduces/delivery-notes-filters";
 import { DeliveryNotesTable } from "@/components/conduces/delivery-notes-table";
 import { ExportConducesButton } from "@/components/conduces/export-conduces-button";
+import { ImportConducesButton } from "@/components/conduces/import-conduces-button";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { DeliveryNotesFilters } from "@/types";
@@ -61,6 +62,17 @@ export default async function ConducesPage({ searchParams }: PageProps) {
         actions={
           <>
             <ExportConducesButton filters={filters} />
+            {profile?.role === "admin" && profile.active && (
+              <>
+                <Button variant="outline" asChild>
+                  <a href="/conduces/exportar-todos" download>
+                    <FileSpreadsheet className="h-4 w-4" />
+                    Exportar todos a Excel
+                  </a>
+                </Button>
+                <ImportConducesButton />
+              </>
+            )}
             {permissions.canCreateDeliveryNote(profile?.role) && (
               <>
                 <Button variant="outline" asChild>
